@@ -138,6 +138,12 @@ New accounts created through **`POST /users/`** are always **`viewer`** until an
 
 ---
 
-## License / course use
+## 6. Production Readiness & Future Enhancements
 
-This repository is suitable for coursework or demos; harden `SECRET_KEY`, HTTPS, and database backups before any real deployment.
+While this backend is fully functional and includes production-grade features like JWT Authentication, strict Pydantic validation, and Role-Based Access Control, it is currently configured as a prototype for assessment purposes. 
+
+If this were to be deployed to a true production environment, the following infrastructure steps would be taken:
+- **Database Migration:** Swap the local SQLite database for a more robust, highly concurrent relational database like PostgreSQL.
+- **Security Hardening:** Manage the `SECRET_KEY` and database credentials via a secure environment variable manager (e.g., AWS Secrets Manager).
+- **Network Security:** Enforce strict HTTPS/TLS at the load-balancer or reverse-proxy level (e.g., Nginx or cloud provider).
+- **Data Retention:** Implement automated daily database backups and point-in-time recovery.
